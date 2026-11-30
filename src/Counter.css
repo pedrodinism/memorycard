@@ -1,0 +1,13 @@
+.counter {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 25px;
+}
+
+.score {
+  text-align: left;
+}
+
+.instructions {
+  text-align: right;
+}

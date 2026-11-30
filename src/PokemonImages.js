@@ -10,6 +10,7 @@ export async function getPokemons() {
         const pokemon = await response.json();
         return {
           id: pokemon.order,
+          name: pokemon.name,
           url: pokemon.sprites.other.dream_world.front_default,
         };
       }),
