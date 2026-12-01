@@ -9,6 +9,9 @@ export async function getPokemons() {
   const pokemons = await Promise.all(
     json.results.map(async (element) => {
       const response = await fetch(element.url);
+      if (!response.ok) {
+        throw new Error("HTTP error:" + response.status);
+      }
       const pokemon = await response.json();
       return {
         id: pokemon.order,
