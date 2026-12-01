@@ -7,13 +7,14 @@ import { CardList } from "./cardList";
 import { Counter } from "./Counter";
 
 export function App() {
-  const [score, setScore] = useState(0);
   const [clicked, setClicked] = useState([]);
   const [bestScore, setBestScore] = useState(0);
   const [imgs, setImages] = useState([]);
 
+  const score = clicked.length;
+
   function handleClick(id) {
-    setImages(shuffle(imgs));
+    setImages((prev) => shuffle(prev));
     if (clicked.includes(id)) {
       restart();
       if (score > bestScore) {
@@ -22,16 +23,14 @@ export function App() {
       return;
     }
     setClicked((prev) => [...prev, id]);
-    setScore(score + 1);
-    if (score === 11) {
-      setBestScore(12);
+    if (score === imgs.length - 1) {
+      setBestScore(imgs.length);
       alert("You won! Continue to play again");
       restart();
     }
   }
 
   function restart() {
-    setScore(0);
     setClicked([]);
   }
 
@@ -41,7 +40,7 @@ export function App() {
         const src = await getPokemons();
         setImages(shuffle(src));
       } catch (error) {
-        alert(error);
+        console.log(error);
       }
     }
     loadImages();

@@ -7,6 +7,10 @@ export function CardList({ images, handleClick }) {
     handleClick(id);
   }
 
+  if (images.length === 0) {
+    return <p>There was an error loading the data...</p>;
+  }
+
   return (
     <div className="card-list">
       {images.map((record) => {
