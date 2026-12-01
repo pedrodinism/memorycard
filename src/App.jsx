@@ -10,8 +10,8 @@ export function App() {
   const [clicked, setClicked] = useState([]);
   const [bestScore, setBestScore] = useState(0);
   const [imgs, setImages] = useState([]);
-  const [isLoading, setIsLoading] = useState(0);
-  const [hasError, setHasError] = useState(0);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
 
   const score = clicked.length;
 
@@ -39,14 +39,15 @@ export function App() {
   useEffect(() => {
     async function loadImages() {
       try {
-        setIsLoading(1);
-        setHasError(0);
+        setIsLoading(true);
+        setHasError(false);
         const src = await getPokemons();
         setImages(shuffle(src));
-        setIsLoading(0);
       } catch (error) {
-        setHasError(1);
+        setHasError(true);
         console.log(error);
+      } finally {
+        setIsLoading(false);
       }
     }
     loadImages();
